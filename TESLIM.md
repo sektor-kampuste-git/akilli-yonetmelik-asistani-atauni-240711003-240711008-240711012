@@ -75,7 +75,6 @@ Projenin planlanması ve ilk dokümantasyon çalışmalarında ChatGPT’den des
 Uygulama geliştirilirken kullanılan araçlar, ekip üyelerinin katkıları ve yapılan düzeltmeler rapora eklenecektir.
 
 11. Projenin Mevcut Durumu
-Proje konusu belirlendi ekip oluşturuldu ve GitHub deposu hazırlanmıştır
 
 Proje konusu belirlenmiş, ekip oluşturulmuş ve GitHub deposu hazırlanmıştır.
 
