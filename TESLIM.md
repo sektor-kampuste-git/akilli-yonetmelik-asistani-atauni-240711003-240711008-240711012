@@ -79,3 +79,8 @@ Uygulama geliştirilirken kullanılan araçlar, ekip üyelerinin katkıları ve 
 Proje konusu belirlenmiş, ekip oluşturulmuş ve GitHub deposu hazırlanmıştır.
 
 Geliştirme aşamasında uygulama kodları, veri kaynakları, testler ve demo çalışmaları tamamlanacaktır.
+
+
+## Canlı Uygulama Bağlantısı
+
+https://akilli-yonetmelik-asistani-atauni-240711003-240711008-24071101.streamlit.app/
