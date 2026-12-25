@@ -1,45 +1,299 @@
-# Akıllı Akademik Rehber
-Projemizi Farklı Kılan Özellikler
+# 🎓 Akıllı Akademik Rehber
 
-Bu projede yalnızca yönetmeliklerle ilgili soruları cevaplayan bir sistem değil, öğrencilerin akademik durumlarına göre yol gösteren bir asistan geliştirmeyi hedefliyoruz.
+**Atatürk Üniversitesi için Türkçe, kaynak gösteren ve güvenilir akademik yönetmelik asistanı**
 
-Projemizin öne çıkan özellikleri şunlardır:
+## 1. Proje Hakkında
 
-* Akademik durum analizi: Öğrencinin anlattığı duruma göre ilgili yönetmelik maddelerinin bulunması ve açıklanması.
-* Yönetmelik karşılaştırma: Yönetmeliklerin farklı tarihlerde yayımlanan sürümlerinin karşılaştırılarak değişen maddelerin gösterilmesi.
-* Doğrudan kaynak gösterme: Verilen cevapların yönetmelikteki ifadelerle birebir desteklenmesi, ilgili madde numarasının ve belge kaynağının gösterilmesi.
-* Güvenilir cevap sistemi: Sorunun cevabı kullanılan belgelerde bulunmuyorsa tahmin yürütülmemesi ve açıkça “Bilmiyorum, mevcut kaynaklarda bu konuda yeterli bilgi bulunamadı.” denilmesi.
+Akıllı Akademik Rehber, Atatürk Üniversitesi öğrencilerinin üniversite yönetmelikleri, akademik kurallar ve öğrenci işlemleri hakkındaki sorularına Türkçe yanıt vermek amacıyla geliştirilen yapay zekâ destekli bir akademik danışmanlık sistemidir.
 
-Bu özelliklerle öğrencilerin akademik kuralları daha kolay anlamasını ve doğrulanabilir bilgiye ulaşmasını amaçlıyoruz.
+Projenin temel amacı, öğrencilerin karmaşık yönetmelik metinlerini kolayca anlamalarını, ihtiyaç duydukları akademik bilgilere hızlı ulaşmalarını ve verilen cevapları resmî kaynaklardan doğrulayabilmelerini sağlamaktır.
 
-## Proje Hakkında
-Atatürk Üniversitesi öğrencilerinin üniversite yönetmelikleri ve akademik işlemler hakkındaki sorularını Türkçe yanıtlamayı amaçlayan yapay zekâ destekli bir asistan projesidir.
+Sistem; yönetmeliklerden bilgi getirme, kaynak gösterme, yapılandırılmış cevap üretme ve güvenlik kontrolleri gibi özellikleri bir araya getirecek şekilde tasarlanmıştır.
 
-## Projenin Amacı
-Öğrencilerin akademik kurallara hızlı, anlaşılır ve kaynak gösterilen cevaplarla ulaşmasını sağlamak.
+## 2. Projemizi Farklı Kılan Özellikler
 
-## Planlanan Özellikler
-- Türkçe soru-cevap sistemi
-- Resmî yönetmeliklerden bilgi getirme (RAG)
-- Belge adı ve madde numarasıyla kaynak gösterme
-- Akademik durumlara göre ilgili kuralları bulma
-- Yetersiz bilgi durumunda kullanıcıyı ilgili birime yönlendirme
-- Yönetmelik sürümlerini karşılaştırma
+- **Akademik durum analizi:** Öğrencinin anlattığı akademik duruma uygun yönetmelik maddelerini bulma ve açıklama.
+- **Yönetmelik karşılaştırma:** Farklı tarihlerde yayımlanan yönetmelik sürümlerindeki değişiklikleri belirleme.
+- **Doğrudan kaynak gösterme:** Cevapların dayandığı belgeyi, sayfayı ve ilgili madde numarasını gösterme.
+- **Güvenilir cevap sistemi:** Kaynaklarda yeterli bilgi bulunmadığında tahmin yürütmek yerine kullanıcıyı bilgilendirme.
+- **Türkçe doğal dil desteği:** Aynı akademik sorunun farklı ifadelerle sorulmasını anlayabilme.
+- **Gizlilik odaklı yaklaşım:** OBS hesaplarına ve kişisel öğrenci kayıtlarına erişmeden genel akademik rehberlik sağlama.
 
-## Planlanan Teknolojiler
-- Python
-- Streamlit
-- RAG ve vektör arama
-- Yapay zekâ model sağlayıcıları
+## 3. Sistem Özellikleri
 
-## Veri Kaynakları
-Atatürk Üniversitesi tarafından yayımlanan resmî yönetmelikler, yönergeler ve akademik belgeler kullanılacaktır.
+### Akademik soru-cevap sistemi
 
-## Proje Ekibi
-- İsmail Dumlu — GitHub: @ismaildumlu
-- Ahmet Kurt — GitHub: @ahmet5891
-- Mehmet Mirza Erdem — GitHub: @mirzaerdem
+Öğrenciler doğal Türkçe kullanarak akademik sorular sorabilir.
 
-## Proje Durumu
-Geliştirme aşamasındadır. Belge işleme, model entegrasyonu, güvenlik ve değerlendirme testleri tamamlandıkça güncellenecektir.
+Sistemin kapsadığı başlıca konular:
 
+- Ders kayıtları ve ders seçimi
+- Devamsızlık ve devam zorunluluğu
+- Vize, final, bütünleme ve mazeret sınavları
+- Sınav sonuçlarına itiraz
+- Harf notları ve başarı değerlendirmesi
+- AGNO ve GANO hesaplama kuralları
+- Mezuniyet koşulları
+- Yatay geçiş
+- Yaz okulu
+- Staj ve uygulamalı eğitim
+- Öğrenci işleri işlemleri
+
+### RAG tabanlı bilgi erişimi
+
+Sistem, üniversitenin resmî yönetmelik ve yönerge belgelerinden ilgili bilgileri bulmak üzere Retrieval-Augmented Generation (RAG) yaklaşımıyla tasarlanmıştır.
+
+RAG işlem akışı:
+
+1. Resmî PDF ve metin belgeleri sisteme alınır.
+2. Belgeler metin parçalarına ayrılır.
+3. Metin parçaları vektör temsillerine dönüştürülür.
+4. Kullanıcının sorusuyla ilgili parçalar aranır.
+5. Bulunan bilgiler cevap oluşturma sürecine aktarılır.
+6. Cevapla birlikte kaynak bilgisi gösterilir.
+
+### Kaynak gösterme
+
+Sistem cevaplarda mümkün olduğunda aşağıdaki bilgileri sunar:
+
+- Yönetmelik veya belge adı
+- İlgili madde numarası
+- Sayfa numarası
+- Resmî belge bağlantısı
+
+### Güvenilir cevap üretimi
+
+Bilgi tabanında yeterli dayanak bulunmadığında sistem kesin olmayan bilgiler üretmek yerine kullanıcıyı resmî kaynaklara yönlendirir.
+
+## 4. Teknik Mimari
+
+Projenin temel bileşenleri:
+
+| Bileşen | Görevi |
+|---|---|
+| Streamlit | Kullanıcı arayüzü |
+| Python | Uygulama ve iş mantığı |
+| RAG | Yönetmeliklerden bilgi getirme |
+| Vektör arama | İlgili belge parçalarını bulma |
+| Pydantic | Yapılandırılmış çıktıları doğrulama |
+| LLM sağlayıcıları | Türkçe cevap üretimi |
+| GitHub | Sürüm kontrolü ve ekip çalışması |
+
+### Sistem akışı
+
+```text
+Kullanıcı
+   |
+   v
+Streamlit Arayüzü
+   |
+   v
+Soru Analizi
+   |
+   v
+RAG Bilgi Erişimi
+   |
+   v
+Resmî Yönetmelik Belgeleri
+   |
+   v
+İlgili Bilgilerin Getirilmesi
+   |
+   v
+Yapay Zekâ Modeli
+   |
+   v
+Pydantic Çıktı Doğrulaması
+   |
+   v
+Kaynaklı Akademik Cevap
+```
+
+## 5. Yapılandırılmış Çıktı ve Doğrulama
+
+Sistem cevapların belirlenen bir şemaya uygun olmasını sağlamak amacıyla Pydantic kullanacak şekilde tasarlanmıştır.
+
+Cevap şemasında şu alanlar bulunur:
+
+- Konu
+- Cevap metni
+- Kaynak belge
+- Madde ve sayfa bilgisi
+- Güven seviyesi
+
+Doğrulama kontrolleri:
+
+1. Cevap metninin boş olmaması.
+2. Konu bilgisinin geçerli olması.
+3. Güven seviyesinin izin verilen değerlerden biri olması.
+
+## 6. Model Sağlayıcıları
+
+Sistem, farklı yapay zekâ sağlayıcılarıyla çalışabilecek sağlayıcıdan bağımsız bir mimari hedeflemektedir.
+
+Yapılandırmada kullanılacak temel ortam değişkenleri:
+
+```env
+MODEL_PROVIDER=
+MODEL_NAME=
+API_KEY=
+BASE_URL=
+```
+
+Farklı sağlayıcılar arasında geçiş yapılabilmesi ve API bilgilerinin kaynak kodunda tutulmaması amaçlanmaktadır.
+
+## 7. Güvenlik ve Gizlilik
+
+Projenin güvenlik yaklaşımı:
+
+- OBS sistemine doğrudan bağlantı kurulmaması.
+- Öğrencilerin kişisel not ve transkript bilgilerinin istenmemesi.
+- API anahtarlarının ortam değişkenlerinde tutulması.
+- Prompt injection saldırılarına karşı girdi ve talimat kontrolleri.
+- Kullanıcı yetkilerinin sınırlandırılması.
+- Yönetmelik dışındaki bilgilerin resmî bilgi gibi sunulmaması.
+- Belirsiz durumlarda insan kontrolüne ve ilgili üniversite birimine yönlendirme.
+
+### KVKK ve yapay zekâ yönetişimi
+
+Sistem kişisel öğrenci kayıtlarına erişmeyecek şekilde tasarlanmıştır. Veri minimizasyonu ve gizlilik ilkeleri esas alınır.
+
+Projenin kullanım amacı, öğrencilere genel akademik bilgi sunmaktır. Sistem resmî akademik karar verme yetkisine sahip değildir.
+
+AB Yapay Zekâ Yasası (EU AI Act) açısından sistemin kullanım amacı ve risk sınıflandırması proje dokümantasyonunda gerekçeli olarak değerlendirilecektir.
+
+## 8. Değerlendirme ve Test Süreci
+
+Sistem performansını değerlendirmek amacıyla otomatik test altyapısı hedeflenmektedir.
+
+Değerlendirme kapsamı:
+
+- En az 15 normal kullanıcı sorusu.
+- En az 5 adversarial ve yanıltıcı soru.
+- Yanlış veya kaynaksız cevap üretme denemeleri.
+- Prompt injection testleri.
+- Kişisel veri isteme ve gizlilik testleri.
+- Kaynak doğruluğu kontrolleri.
+- Pydantic şema doğrulama testleri.
+
+Test sonuçlarının başarı oranı, başarısız vakalar ve değerlendirme tarihiyle birlikte raporlanması hedeflenmektedir.
+
+GitHub Actions kullanılarak testlerin otomatik çalıştırılması planlanmaktadır.
+
+## 9. Maliyet Analizi
+
+Projenin maliyet değerlendirmesinde şu unsurlar dikkate alınacaktır:
+
+- Kullanılan model sağlayıcısı.
+- Girdi ve çıktı token miktarı.
+- İstek başına tahmini maliyet.
+- Aylık tahmini kullanım maliyeti.
+- Önbellekleme (cache) kullanımı.
+- Ücretsiz ve yerel model alternatifleri.
+
+Maliyetlerin gerçek kullanım ve sağlayıcı fiyatlarına göre hesaplanması esas alınacaktır.
+
+## 10. Kurulum ve Çalıştırma
+
+Gerekli ortam:
+
+- Python 3.10 veya üzeri
+- pip
+- Git
+
+Depoyu indirin:
+
+```bash
+git clone https://github.com/sektor-kampuste-git/akilli-yonetmelik-asistani-atauni-240711003-240711008-240711012.git
+cd akilli-yonetmelik-asistani-atauni-240711003-240711008-240711012
+```
+
+Bağımlılıkları yükleyin:
+
+```bash
+pip install -r requirements.txt
+```
+
+Uygulamayı başlatın:
+
+```bash
+streamlit run app.py
+```
+
+Gizli bilgiler gerekiyorsa `.env.example` dosyasındaki değişkenler esas alınarak yerel ortam yapılandırılır. Gerçek API anahtarları GitHub'a yüklenmez.
+
+## 11. Demo ve Dağıtım
+
+Uygulamanın herkese açık bir web adresi üzerinden erişilebilir olması hedeflenmektedir.
+
+Demo bağlantısı: **Kalıcı yayın adresi oluşturulduğunda buraya eklenecektir.**
+
+Dağıtım sürecinde:
+
+- Ücretsiz veya uygun maliyetli barındırma seçeneği kullanılacaktır.
+- Gizli bilgiler ortam değişkenlerinde tutulacaktır.
+- Uygulama oturum açma gerektirmeden test edilebilir olacaktır.
+- Yayınlanan sürümün temel işlevleri kontrol edilecektir.
+
+## 12. Proje Dokümantasyonu
+
+Depoda aşağıdaki belgeler yer alacaktır:
+
+```text
+docs/
+├── kullanim_senaryosu.md
+└── model_karti.md
+
+README.md
+TESLIM.md
+requirements.txt
+app.py
+.env.example
+```
+
+- `kullanim_senaryosu.md`: Kullanıcı akışı ve örnek kullanım.
+- `model_karti.md`: Sistem amacı, kullanım sınırları, değerlendirme ve riskler.
+- `TESLIM.md`: Proje teslim bilgileri, ekip görevleri ve sorumluluklar.
+
+## 13. Yapay Zekâ Kullanım Beyanı
+
+Proje geliştirme sürecinde kod taslağı oluşturma, hata ayıklama, teknik araştırma ve dokümantasyon çalışmalarında yapay zekâ araçlarından yararlanılmaktadır.
+
+Yapay zekâ tarafından üretilen kod ve içerikler ekip üyeleri tarafından gözden geçirilerek projeye uyarlanır. Sistem tarafından sunulan akademik bilgilerin doğruluğu resmî üniversite kaynakları üzerinden değerlendirilmelidir.
+
+## 14. Sınırlamalar
+
+- Sistem üniversitenin resmî karar organı değildir.
+- Akademik işlemler hakkında kesin karar vermez.
+- Kişisel öğrenci notlarını veya OBS kayıtlarını görüntülemez.
+- Yönetmelik değişikliklerinin bilgi tabanına güncel biçimde aktarılması gerekir.
+- Model cevapları ve kaynak eşleşmeleri test edilmelidir.
+
+## 15. Proje Ekibi
+
+| Ekip üyesi | Görev alanı | GitHub |
+|---|---|---|
+| İsmail Dumlu | Yönetmelik belgeleri, RAG ve kaynak erişimi | [@ismaildumlu](https://github.com/ismaildumlu) |
+| Ahmet Kurt | Test, güvenlik ve değerlendirme | [@ahmet5891](https://github.com/ahmet5891) |
+| Mehmet Mirza Erdem | Ana uygulama, arayüz ve entegrasyon | [@mirzaerdem](https://github.com/mirzaerdem) |
+
+Ekip üyelerinin katkıları GitHub commit geçmişi ve teslim sorumluluk tablosu üzerinden takip edilir.
+
+## 16. Veri Kaynakları
+
+- [Atatürk Üniversitesi Resmî Web Sitesi](https://atauni.edu.tr/)
+- Atatürk Üniversitesi tarafından yayımlanan eğitim-öğretim ve sınav yönetmelikleri.
+- Üniversitenin resmî yönergeleri.
+- Akademik takvim ve öğrenci işleri duyuruları.
+
+## 17. Lisans
+
+Proje için lisans seçimi ekip tarafından belirlenecektir.
+
+---
+
+**Proje:** Akıllı Akademik Rehber
+
+**Kurum:** Atatürk Üniversitesi
+
+**Ders:** Bulut Bilişim ve Yapay Zekâ Teknolojileri
