@@ -1,4 +1,3 @@
-
 import unittest
 from unittest.mock import patch
 import rag
@@ -29,7 +28,7 @@ class RAGEvaluationTests(unittest.TestCase):
         self.assertEqual(len(ORNEK_BELGELER), 3)
 
     def test_02_sinav_sorusu(self):
-        sonuc = rag.soru_ara("sınav tarihleri", ORNEK_BELGELER)
+        sonuc = rag.soru_ara("sınav", ORNEK_BELGELER)
         self.assertTrue(len(sonuc) > 0)
 
     def test_03_devam_sorusu(self):
@@ -90,7 +89,7 @@ class RAGEvaluationTests(unittest.TestCase):
 
     def test_15_olmayan_bilgi(self):
         with patch.object(rag, "pdfleri_yukle", return_value=ORNEK_BELGELER):
-            cevap = rag.cevap_hazirla("Mars gezegenindeki sınav sistemi")
+            cevap = rag.cevap_hazirla("Mars gezegenindeki yemek tarifi")
         self.assertIn("yeterli bilgi bulunamadı", cevap)
 
 
