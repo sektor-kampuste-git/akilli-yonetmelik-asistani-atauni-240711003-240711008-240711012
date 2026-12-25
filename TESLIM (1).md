@@ -1,91 +1,138 @@
-Akıllı Akademik Rehber
+# Akıllı Akademik Rehber
+## Atatürk Üniversitesi Yönetmelik Asistanı
 
-Atatürk Üniversitesi Yönetmelik Asistanı
+### 1. Proje Ekibi
 
-1. Proje Ekibi
+| Ad Soyad | Öğrenci Numarası | GitHub |
+|---|---|---|
+| İsmail Dumlu | 240711003 | ismaildumlu |
+| Ahmet Kurt | 240711008 | ahmet5891 |
+| Mehmet Mirza Erdem | 240711012 | mirzaerdem |
 
-Ad Soyad	Öğrenci Numarası	GitHub
-İsmail Dumlu	240711003	ismaildumlu
-Ahmet Kurt	240711008	ahmet5891
-Mehmet Mirza Erdem	240711012	mirzaerdem
+### 2. Projenin Amacı
 
-2. Projenin Amacı
+Bu projede Atatürk Üniversitesi öğrencilerinin akademik yönetmeliklere ve üniversite kurallarına daha kolay ulaşabilmesini sağlayan Türkçe bir akademik rehber uygulaması geliştirilmiştir.
 
-Bu projede Atatürk Üniversitesi öğrencilerinin akademik yönetmeliklere ve üniversite kurallarına daha kolay ulaşabilmesini sağlayan bir uygulama geliştirmeyi amaçlıyoruz.
+Öğrenciler devamsızlık, sınavlar, ders kayıtları, yaz okulu, AGNO ve ders muafiyeti gibi konularda sorular sorabilmektedir. Sistem, üniversitenin resmî PDF belgelerinden yararlanarak cevap üretmekte ve ilgili kaynak dosya ile sayfa bilgilerini göstermektedir.
 
-Öğrenciler devamsızlık, sınavlar, ders kayıtları ve diğer akademik konular hakkında sorular sorabilecek. Sistem, üniversitenin resmî belgelerinden yararlanarak soruları cevaplayacak.
+### 3. Projenin Gerçekleştirilen Özellikleri
 
-3. Projenin Özellikleri
+- Türkçe soru sorma ve cevap alma.
+- Atatürk Üniversitesi yönetmelik ve yönergelerindeki bilgileri arama.
+- PDF belgelerinden metin çıkarma ve ilgili bölümleri bulma.
+- Cevaplarla birlikte kaynak dosya ve sayfa bilgisi gösterme.
+- Ders kaydı, devam zorunluluğu, bütünleme, yaz okulu, AGNO ve muafiyet gibi konularda özel cevap kuralları.
+- Streamlit tabanlı web arayüzü.
+- Bilgi bulunamadığında ilgili kaynaklardan yeterli sonuç alınamadığını belirtmeye yönelik arama yaklaşımı.
 
-Uygulamamızda şu özellikleri geliştirmeyi planlıyoruz:
+Sistemin mevcut sürümü anahtar kelime tabanlı belge arama ve belirli akademik konular için hazırlanmış cevap kuralları kullanmaktadır. Gelişmiş anlamsal vektör arama ve büyük dil modeli entegrasyonu mevcut sürümde tamamlanmış değildir.
 
-* Türkçe soru sorma ve cevap alma
-* Üniversite yönetmeliklerinden ilgili bilgileri bulma
-* Cevaplarda kullanılan resmî belgeleri gösterme
-* Öğrencinin akademik durumuna uygun açıklamalar sunma
-* Yönetmeliklerin eski ve yeni sürümlerini karşılaştırma
-* Yeterli bilgi bulunmayan konularda öğrenciyi ilgili üniversite birimine yönlendirme
+### 4. Kullanılan Teknolojiler
 
-4. Kullanılacak Teknolojiler
+- Python
+- Streamlit
+- PyMuPDF (PDF metin çıkarma)
+- Pydantic (veri modeli ve doğrulama)
+- Unittest (otomatik testler)
+- GitHub (sürüm kontrolü ve ekip çalışması)
+- Streamlit Community Cloud (uygulamanın yayınlanması)
 
-Projenin Python kullanılarak geliştirilmesi planlanmaktadır. Kullanıcı arayüzü için Streamlit, belge arama işlemleri için RAG yöntemi kullanılacaktır.
+### 5. Veri Kaynakları
 
-Farklı yapay zekâ sağlayıcılarıyla çalışabilecek bir sistem oluşturulması hedeflenmektedir.
+Sistemde Atatürk Üniversitesi tarafından yayımlanan akademik yönetmelik ve uygulama esaslarına ait PDF belgeleri kullanılmaktadır.
 
-5. Veri Kaynakları
+Kullanılan belgeler arasında ön lisans ve lisans eğitim-öğretim yönetmeliği, yaz okulu yönetmeliği, lisansüstü eğitim-öğretim yönetmeliği, başarı değerlendirme esasları, ders muafiyeti ve intibak esasları ile çift anadal ve yandal esasları bulunmaktadır.
 
-Atatürk Üniversitesi tarafından yayımlanan resmî yönetmelikler, yönergeler ve akademik belgeler kullanılacaktır.
+### 6. Sistem Mimarisi
 
-Belgeler sistem tarafından işlenerek öğrencilerin sorularıyla ilişkili bölümlerin bulunması sağlanacaktır.
+Öğrenci Streamlit arayüzünden sorusunu girer. Uygulama, PDF belgelerinden çıkarılmış metinler üzerinde arama yaparak soruyla ilişkili bilgileri bulur.
 
-6. Sistem Mimarisi
+Belirli akademik konularda tanımlanmış cevap kuralları uygulanır. Sonuçlar kullanıcıya açıklama ve kaynak bilgileriyle birlikte sunulur.
 
-Öğrenci uygulamaya sorusunu yazacaktır. Sistem soruyu analiz edecek ve ilgili resmî belgelerde arama yapacaktır.
+PDF işleme ve arama işlemleri `rag.py` dosyasında, kullanıcı arayüzü `app.py` dosyasında yer almaktadır.
 
-Bulunan bilgiler yapay zekâ modeli tarafından değerlendirilerek öğrenciye anlaşılır bir cevap sunulacaktır. Cevapların yanında kaynak bilgileri de yer alacaktır.
+### 7. Test ve Değerlendirme
 
-7. Test ve Değerlendirme
+Proje kapsamında `eval.py` dosyasında 15 otomatik test hazırlanmıştır.
 
-Uygulama tamamlandıktan sonra farklı akademik konularla ilgili sorular hazırlanarak test edilecektir.
+Colab ortamında gerçekleştirilen son test çalıştırmasının sonucu:
 
-Testlerde cevapların doğruluğu, kaynakların uygunluğu ve sistemin güvenilirliği değerlendirilecektir.
+- Toplam test: 15
+- Başarılı test: 15
+- Başarısız test: 0
+- Genel sonuç: OK
 
-En az 30 test senaryosu oluşturulması ve güvenlik açısından en az 8 farklı zorlayıcı durumun incelenmesi hedeflenmektedir.
+Testlerde belge bulunması, sınav ve devam soruları, ders kaydı, sayfa ve dosya bilgilerinin gösterilmesi, boş ve ilgisiz sorular, kaynak gösterimi ve güvenlik amaçlı zorlayıcı sorular incelenmiştir.
 
-Test sonuçları geliştirme sürecinde bu rapora eklenecektir.
+`eval_cases.json` dosyasında ayrıca normal ve adversarial test senaryoları bulunmaktadır.
 
-8. Güvenlik ve Kişisel Veriler
+15 otomatik testin başarılı olması mevcut test setinin geçtiğini göstermektedir. Daha kapsamlı 30 senaryolu değerlendirme ve en az 8 farklı güvenlik senaryosunun tamamlanması henüz doğrulanmamıştır.
 
-Sistemin ilk sürümünde gerçek öğrencilerin kişisel bilgilerinin toplanmaması planlanmaktadır.
+### 8. Güvenlik ve Kişisel Veriler
 
-Yapay zekâ tarafından verilen cevaplar resmî akademik karar yerine geçmeyecektir. Gerekli durumlarda öğrenciler ilgili üniversite birimlerine yönlendirilecektir.
+Sistemin mevcut sürümünde gerçek öğrenci kişisel verileri kullanılmamaktadır.
 
-Veri güvenliği, KVKK ve yapay zekâ kullanımına ilişkin riskler proje kapsamında değerlendirilecektir.
+Uygulamanın verdiği cevaplar resmî akademik karar yerine geçmez. Öğrencilerin kesin işlem ve kararlar için ilgili üniversite birimlerine başvurması gerekir.
 
-9. Maliyet ve Yayınlama
+Güvenlik değerlendirmeleri ve yapay zekâ kullanımına ilişkin açıklamalar `docs/guvenlik.md` ve ilgili dokümantasyon dosyalarında yer almaktadır.
 
-Proje geliştirilirken kullanılan yapay zekâ hizmetlerinin maliyetleri incelenecektir.
+### 9. Maliyet ve Yayınlama
 
-Uygulamanın internet üzerinden erişilebilir hâle getirilmesi, canlı demo bağlantısı ve kısa tanıtım videosu hazırlanması planlanmaktadır.
+Uygulama Streamlit Community Cloud üzerinde yayınlanmıştır.
 
-10. Yapay Zekâ Araçlarının Kullanımı
+Mevcut sürümde harici ücretli bir yapay zekâ API'si kullanılmadığından soru-cevap işlemleri için model API maliyeti oluşmamaktadır. Yayınlama, kullanılan platformun ücretsiz plan koşullarına tabidir.
 
-Projenin planlanması ve ilk dokümantasyon çalışmalarında ChatGPT’den destek alınmıştır.
-
-Uygulama geliştirilirken kullanılan araçlar, ekip üyelerinin katkıları ve yapılan düzeltmeler rapora eklenecektir.
-
-11. Projenin Mevcut Durumu
-
-Proje konusu belirlenmiş, ekip oluşturulmuş ve GitHub deposu hazırlanmıştır.
-
-Geliştirme aşamasında uygulama kodları, veri kaynakları, testler ve demo çalışmaları tamamlanacaktır.
-
-
-## Canlı Uygulama Bağlantısı
+**Canlı uygulama:**
 
 https://akilli-yonetmelik-asistani-atauni-240711003-240711008-24071101.streamlit.app/
 
+### 10. Yapay Zekâ Araçlarının Kullanımı
 
-## Proje Demo Videosu
+Projenin planlanması, kod geliştirme, hata ayıklama ve dokümantasyon çalışmalarında ChatGPT'den destek alınmıştır.
+
+Yapay zekâ desteğiyle oluşturulan veya düzenlenen çalışmalar ekip üyeleri tarafından incelenmiş ve proje dosyalarına uygulanmıştır.
+
+### 11. Projenin Mevcut Durumu
+
+Projenin temel uygulaması geliştirilmiş ve GitHub ana dalına aktarılmıştır.
+
+PDF belgelerinden metin çıkarma, belge arama, akademik sorulara cevap verme, kaynak gösterme ve otomatik test altyapısı hazırlanmıştır.
+
+Uygulama Streamlit Community Cloud üzerinde yayınlanmış ve demo videosu hazırlanmıştır.
+
+Son otomatik test çalıştırmasında 15 testin tamamı başarılı olmuştur.
+
+### 12. Ekip Üyelerinin Katkıları ve Sorumlulukları
+
+**İsmail Dumlu – 240711003**
+
+- PDF belgelerinin projeye eklenmesi ve belge kaynaklarının hazırlanması.
+- `rag.py` dosyasındaki PDF metin çıkarma ve belge arama altyapısının geliştirilmesi.
+- Belge ve sayfa bilgilerinin arama sonuçlarında sunulması.
+
+**Ahmet Kurt – 240711008**
+
+- `eval.py` dosyasındaki otomatik test altyapısının hazırlanması.
+- `eval_cases.json` test senaryolarının oluşturulması.
+- Güvenlik değerlendirmesi ve `docs/guvenlik.md` dokümantasyonunun hazırlanması.
+- Testlerin çalıştırılması ve hataların düzeltilmesine katkı.
+
+**Mehmet Mirza Erdem – 240711012**
+
+- `app.py` dosyasındaki Streamlit kullanıcı arayüzünün geliştirilmesi.
+- Pydantic tabanlı cevap modeli ve doğrulama kurallarının hazırlanması.
+- Proje README ve kullanım/model dokümantasyonunun hazırlanması.
+- Uygulamanın yayınlanması ve demo sürecinin yürütülmesi.
+
+### 13. Demo Videosu
+
+Projenin çalışma biçimini ve örnek soru-cevap senaryolarını gösteren demo videosu:
 
 https://youtu.be/Zzl_AoRxFrA
+
+### 14. Proje Deposu
+
+Projenin kaynak kodları, PDF belgeleri, test dosyaları ve dokümantasyonu GitHub deposunda bulunmaktadır.
+
+**GitHub:**  
+https://github.com/sektor-kampuste-git/akilli-yonetmelik-asistani-atauni-240711003-240711008-240711012
