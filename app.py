@@ -1,5 +1,6 @@
 
 import streamlit as st
+from rag import cevap_hazirla
 import re
 from pydantic import BaseModel, Field, validator
 from typing import List
@@ -14,6 +15,23 @@ st.set_page_config(
     layout="centered"
 )
 
+st.title("🎓 Akıllı Akademik Rehber")
+st.caption("Atatürk Üniversitesi için yönetmelik ve akademik bilgi asistanı")
+
+st.info(
+    "Bu asistan genel ve açık akademik bilgiler sunar. "
+    "OBS'ye bağlanmaz; kişisel notları veya öğrenci bilgilerini görüntülemez."
+)
+
+st.subheader("Yardımcı olabileceğim konular")
+st.write("""
+- Ders kayıtları ve danışmanlık
+- Sınavlar ve değerlendirme
+- Devamsızlık
+- AGNO ve başarı değerlendirme
+- Ders muafiyeti ve intibak
+- Çift anadal, yandal ve yaz okulu
+""")
 # --------------------------------------------------
 # CEVAP ŞEMASI VE DOĞRULAMA
 # --------------------------------------------------
@@ -270,7 +288,7 @@ for mesaj in st.session_state.mesajlar:
     with st.chat_message(mesaj["rol"]):
         st.markdown(mesaj["icerik"])
 
-soru = st.chat_input("Üniversiteyle ilgili sorunuzu yazın...")
+soru = st.chat_input("Akademik sorunuzu buraya yazın...")
 
 if soru:
     st.session_state.mesajlar.append({
@@ -282,51 +300,24 @@ if soru:
         st.markdown(soru)
 
     with st.chat_message("assistant"):
-        bilgi = bilgi_bul(soru)
-
-        if bilgi:
+        with st.spinner("Yönetmelikler inceleniyor..."):
             try:
-                sonuc = AkademikCevap(
-                    konu=bilgi["konu"],
-                    cevap=bilgi["cevap"],
-                    kaynak=bilgi["kaynak"],
-                    guven="Orta"
+                cevap = cevap_hazirla(soru)
+            except Exception as hata:
+                cevap = (
+                    "Yanıt hazırlanırken bir hata oluştu. "
+                    "Lütfen daha sonra tekrar deneyin."
                 )
+                st.error(str(hata))
 
-                st.markdown(f"### 📌 {sonuc.konu}")
-                st.write(sonuc.cevap)
-                st.markdown(f"**Kaynak:** [{sonuc.kaynak}]({sonuc.kaynak})")
-                st.caption(f"Güven seviyesi: {sonuc.guven}")
-
-                cevap_metni = (
-                    f"**{sonuc.konu}**\n\n"
-                    f"{sonuc.cevap}\n\n"
-                    f"Kaynak: {sonuc.kaynak}"
-                )
-
-            except Exception:
-                cevap_metni = "Cevap doğrulanırken bir sorun oluştu."
-                st.error(cevap_metni)
-
-        else:
-            cevap_metni = (
-                "Bu soruyla ilgili bilgi tabanımda doğrulanmış bir "
-                "cevap bulamadım. Yanlış bilgi vermemek için kesin "
-                "bir yanıt üretmiyorum. Atatürk Üniversitesi'nin "
-                "resmî duyurularını veya ilgili öğrenci işleri "
-                "birimini kontrol etmenizi öneririm.\n\n"
-                "https://atauni.edu.tr/"
-            )
-            st.warning(cevap_metni)
+            st.markdown(cevap)
 
     st.session_state.mesajlar.append({
         "rol": "assistant",
-        "icerik": cevap_metni
+        "icerik": cevap
     })
-
-st.divider()
 
 st.caption(
     "Bilgilendirme amaçlıdır. Kesin ve güncel işlemler için "
-    "üniversitenin resmî yönetmelikleri ve duyuruları esas alınmalıdır."
+    "üniversitenin resmî duyuruları esas alınmalıdır."
 )
