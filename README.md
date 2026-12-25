@@ -385,3 +385,13 @@ Proje için lisans seçimi ekip tarafından belirlenecektir.
 **Kurum:** Atatürk Üniversitesi
 
 **Ders:** Bulut Bilişim ve Yapay Zekâ Teknolojileri
+
+
+## Otomatik Test Sonucu
+
+Colab ortamında `python eval.py` komutu çalıştırılmıştır.
+
+- Toplam test: 15
+- Başarılı: 15
+- Başarısız: 0
+- Sonuç: OK
